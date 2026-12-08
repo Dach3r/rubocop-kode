@@ -1,6 +1,14 @@
 inherit_gem:
   rubocop-rails-omakase: rubocop.yml
 
+inherit_mode:
+  merge:
+    - Exclude
+
+AllCops:
+  Exclude:
+    - bin/docker-entrypoint
+
 Style/StringLiterals:
   Enabled: true
   EnforcedStyle: double_quotes
@@ -50,6 +58,10 @@ Layout/IndentationWidth:
 Layout/IndentationConsistency:
   Enabled: true
   EnforcedStyle: normal
+
+Layout/EmptyLinesAroundAccessModifier:
+  Enabled: true
+  EnforcedStyle: around
 
 Kode/NoArgumentAlignment:
   Description: "Use exactly one space after commas between method call arguments, preventing column alignment."
